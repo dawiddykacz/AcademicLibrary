@@ -69,25 +69,27 @@ flowchart TB
 
 ```mermaid
 flowchart LR
-    Reader(["<b>:Reader</b><br/>id (UNIQUE)<br/>name"])
-    Pub(["<b>:Publication</b><br/>id (UNIQUE)<br/>title"])
-    Author(["<b>:Author</b><br/>name (UNIQUE)"])
+    subgraph Graf domenowy
+        Reader(["<b>:Reader</b><br/>id (UNIQUE)<br/>name"])
+        Pub(["<b>:Publication</b><br/>id (UNIQUE)<br/>title"])
+        Author(["<b>:Author</b><br/>name (UNIQUE)"])
 
-    B_MAIN(["<b>:Branch</b><br/>id: 'MAIN'<br/>name: 'Biblioteka Główna'"])
-    B_MATH(["<b>:Branch</b><br/>id: 'MATH'<br/>name: 'Wydział Matematyki'"])
-    B_CS(["<b>:Branch</b><br/>id: 'CS'<br/>name: 'Wydział Informatyki'"])
-    B_ECON(["<b>:Branch</b><br/>id: 'ECON'<br/>name: 'Wydział Ekonomii'"])
-    B_PHYS(["<b>:Branch</b><br/>id: 'PHYS'<br/>name: 'Wydział Fizyki'"])
+        Reader -->|"[:BORROWED {borrowDate, days}]"| Pub
+        Pub -->|"[:AUTHORED_BY]"| Author
+        Pub -->|"[:CITED_BY]"| Pub
+    end
 
-    Reader -->|"[:BORROWED {borrowDate, days}]"| Pub
-    Pub -->|"[:AUTHORED_BY]"| Author
-    Pub -->|"[:CITED_BY]"| Pub
-    Pub -->|"[:AVAILABLE_AT]"| B_MAIN
+    subgraph Topologia filii
+        B_MAIN(["<b>:Branch</b><br/>id: 'MAIN'<br/>name: 'Biblioteka Główna'"])
+        B_MATH(["<b>:Branch</b><br/>id: 'MATH'<br/>name: 'Wydział Matematyki'"])
+        B_CS(["<b>:Branch</b><br/>id: 'CS'<br/>name: 'Wydział Informatyki'"])
+        B_ECON(["<b>:Branch</b><br/>id: 'ECON'<br/>name: 'Wydział Ekonomii'"])
+        B_PHYS(["<b>:Branch</b><br/>id: 'PHYS'<br/>name: 'Wydział Fizyki'"])
 
-    B_MAIN -->|"[:CONNECTED_TO {distanceKm: 0.8}]"| B_MATH
-    B_MAIN -->|"[:CONNECTED_TO {distanceKm: 1.2}]"| B_CS
-    B_CS -->|"[:CONNECTED_TO {distanceKm: 1.5}]"| B_PHYS
-    B_MATH -->|"[:CONNECTED_TO {distanceKm: 2.1}]"| B_ECON
-    B_PHYS -->|"[:CONNECTED_TO {distanceKm: 3.0}]"| B_ECON
+        B_MAIN -->|"[:CONNECTED_TO {distanceKm: 0.8}]"| B_MATH
+        B_MAIN -->|"[:CONNECTED_TO {distanceKm: 1.2}]"| B_CS
+        B_CS -->|"[:CONNECTED_TO {distanceKm: 1.5}]"| B_PHYS
+        B_MATH -->|"[:CONNECTED_TO {distanceKm: 2.1}]"| B_ECON
+        B_PHYS -->|"[:CONNECTED_TO {distanceKm: 3.0}]"| B_ECON
+    end
 ```
-````[cite: 5]
